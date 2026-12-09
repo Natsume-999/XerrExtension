@@ -1,0 +1,14 @@
+command:
+  usage: "Usage: {command}"
+  reload-complete: "&a[XerrExtension] &rConfiguration reloaded"
+  reload-failed: "&c[XerrExtension] &rConfiguration reload failed: {reason}"
+  pack-start: "&6[XerrExtension] &rGenerating resource pack…"
+  pack-complete: "&a[XerrExtension] &rResource pack generated: &7generated/{file} &r({seconds} seconds)"
+  pack-failed: "&c[XerrExtension] &rResource pack generation failed: {reason}"
+  player-required: "&c[XerrExtension] &rThis command requires an in-game player"
+  see-console: "Check the server log"
+status:
+  hovers: "&a[XerrExtension] &rImage definitions: &f{images} &r· text hover enabled"
+  pack: "&a[XerrExtension] &rResource pack: &7generated/{file} &r· &f{size}"
+  integrations: "&a[XerrExtension] &r{xerr} · {craftengine}"
+  not-generated: "Not generated"

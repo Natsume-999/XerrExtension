@@ -1,0 +1,10 @@
+# 复制到 plugins/Xerr/core/assets/image/xerr_ui/bossbar/
+# 文件：dialog_background.png、dialog_progress.png
+# 然后合并到同目录 config.yml 的 img 段下。
+img:
+  dialog_background:
+    path: dialog_background
+    height: 5
+  dialog_progress:
+    path: dialog_progress
+    height: 5

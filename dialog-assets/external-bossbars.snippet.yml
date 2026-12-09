@@ -1,0 +1,28 @@
+# 复制到 plugins/Xerr/core/display/external-bossbars.yml
+# 只保留你需要的键；其余键沿用原文件。这里调的是所有 BossBar 的位置，
+# 对话本身也走这条 BossBar，所以对话文字/条的位置由这里决定。
+enabled: true
+
+# above = Stack 上方，below = Stack 下方
+position: below
+
+# 与上方内容的间距
+gap-y: 19
+
+# 多条 BossBar 之间的间隔；对话只有一条，一般不用改
+step-y: 19
+
+max-visible: 7
+preserve-effects: true
+
+title:
+  font: pixel
+  # 文字垂直偏移，想让文字更靠上就增大
+  y: 22
+
+bar:
+  # 进度条垂直偏移
+  y: 12
+  namespace: xerr_ui
+  # 换成 bossbar 即使用默认贴图组；自定义贴图放同组，见 README
+  basename: bossbar

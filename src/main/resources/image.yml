@@ -1,0 +1,11 @@
+images:
+  # 定义名 (不重复即可)
+  item_browser:
+    # x 轴
+    x: 140
+    # y 轴
+    y: 18
+    # 字体
+    font: minecraft:gui
+    # 读取贴图文件
+    file: assets/item_browser.png

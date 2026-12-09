@@ -1,0 +1,14 @@
+command:
+  usage: "Usage: {command}"
+  reload-complete: "&a[XerrExtension] &r配置已重载"
+  reload-failed: "&c[XerrExtension] &r配置重载失败：{reason}"
+  pack-start: "&6[XerrExtension] &r正在生成资源包…"
+  pack-complete: "&a[XerrExtension] &r资源包已生成：&7generated/{file} &r（耗时 {seconds} 秒）"
+  pack-failed: "&c[XerrExtension] &r资源包生成失败：{reason}"
+  player-required: "&c[XerrExtension] &r这个命令需要由玩家在游戏内执行"
+  see-console: "请查看控制台日志"
+status:
+  hovers: "&a[XerrExtension] &r贴图定义 &f{images} &r个 · 文本引用已加载"
+  pack: "&a[XerrExtension] &r资源包 &7generated/{file} &r· &f{size}"
+  integrations: "&a[XerrExtension] &r{xerr} · {craftengine}"
+  not-generated: "尚未生成"

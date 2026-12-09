@@ -1,0 +1,50 @@
+# 可选集成 Chemdah 对话，并通过 Xerr BossBar HUD 绘制对话内容和选项。
+enabled: true
+# 在 Chemdah 的对话配置中使用 theme: dialog。
+theme-name: dialog
+# HUD 标识，用于区分同一玩家的多个 HUD 布局。
+hud-id: dialog
+# NPC 对话距离大于此值时，关闭当前会话。
+close-distance: 1.0
+# 逐字输出 NPC 对话。
+animation: true
+# 打印每个字符经过的 tick 数（20 tick = 1 秒）。
+animation-ticks-per-character: 1
+# 最多在 HUD 同时显示的选项数（1–8）；滚轮可遍历全部回复。
+max-visible-replies: 4
+# 滚轮选择回复；与 XerrExtension 5～9 格选槽限制兼容。
+scroll: true
+# 对话进行中使用的回复输入。可选 left_click、right_click、swap。
+# 不包含 Q 丢弃，普通操作不会被此对话功能改变。
+reply-inputs: [left_click, right_click, swap]
+
+# 对话文本与配色。可用占位符：
+#   title 行支持 {title}
+#   正文行支持 {text}
+#   选项行支持 {index}、{reply}
+format:
+  # 是否显示标题行。
+  title-enabled: true
+  title-template: "[{title}]"
+  title-empty: "对话"
+  title-color: dark_gray
+  # 正文每一行的模板，可加前缀，例如 "  {text}"。
+  body-template: "{text}"
+  body-color: white
+  # 标题后 / 选项前是否插入空行。
+  blank-line-after-title: false
+  blank-line-before-replies: false
+  # 选项模板。未选中的用 reply-template，选中的用 reply-template-selected。
+  # 去掉 {index} 即可不显示编号。
+  reply-template: "• {index}. {reply}"
+  reply-template-selected: "▶ {index}. {reply}"
+  # 编号起始值；设为 0 则从 0 开始。
+  index-start: 1
+  reply-color: gray
+  reply-color-selected: yellow
+  # 选项多于一页时的提示。
+  page-hint: "滚轮查看更多"
+  page-hint-color: dark_gray
+  # NPC 正在逐字输出时显示的内容。
+  talking-hint: "…"
+  talking-hint-color: dark_gray

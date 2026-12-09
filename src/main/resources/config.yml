@@ -1,0 +1,52 @@
+# 语言文件位于插件目录下的 lang/，内置 zh_CN 和 en_US。
+language: zh_CN
+
+# 调试日志
+debug: false
+
+# 资源包
+resource-pack:
+  # 压缩资源包
+  compression: true
+  # 输出文件名
+  output: "generated/resource_pack.zip"
+
+# 覆盖原版快捷栏
+minecraft-hotbar:
+  # 是否开启
+  enable: true
+  # 瞄点屏幕位置 (参考 Xerr 布局位置)
+  align:  bottom-right
+  # 布局位置
+  anchor:
+    # 横移位置
+    x: -112
+    # 纵移位置
+    y: -42
+  # 槽位布局 (未填则不显示)
+  layout:
+    # 按键 1 快捷栏
+    1:
+      x: 5
+      y: 13
+    2:
+      x: 31
+      y: 13
+    3:
+      x: 57
+      y: 13
+    4:
+      x: 83
+      y: 13
+    # 不可手持槽位
+    hand:
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+
+# 悬停引用 
+text-hover:
+  # 是否开启 (自动识别物品描述和名字覆盖显示)
+  enable: true

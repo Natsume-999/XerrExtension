@@ -1,0 +1,51 @@
+# 前四格的独立放入规则。默认关闭，不影响任何物品或槽位。
+# Bukkit 接口使用 0..3，本文档的槽位编号使用 1..4。
+# 空物品永远允许；未配置的槽位永远允许；规则不负责限制选槽。
+# 每个槽位只写一个 lore / nbt / any / all，满足规则才允许该物品。
+# 重新加载先构造新快照，任何字段错误、重复键、类型错误都会抛异常；集成方应保留旧快照。
+# 仅在服务端主线程调用 allows；NBT 转换失败时放行，不因兼容性问题误封背包。
+enabled: false
+slots: {}
+
+# 启用前请把 slots: {} 替换为需要的规则，不要留下两个 slots 字段。
+# 以下均为独立示例，技能/职业名称与 NBT 键需要按本服物品填写。
+# slots:
+#   '1':
+#     # 无格式 Adventure 纯文本整行精确相等，区分大小写，不 trim，不匹配子串。
+#     # 会去除 XerrExtension 的 default_extension 字体私用区隐藏 hover 字形；保留其他自定义字形。
+#     lore: '武器类型: 主手'
+#   '2':
+#     # any: 任意一项成立。可与 all 嵌套，最多 6 层、每组 16 项、全文件 128 条规则。
+#     any:
+#       - lore: '装备类型: 副手'
+#       - nbt:
+#           # 默认 source: custom_data。只读真正 minecraft:custom_data，非 PDC 的别名。
+#           # path 是精确的 compound 键列表；点和冒号都按键名原样读取，不会自动拆分。
+#           # CraftEngine 自定义 NBT 示例：{rpg: {slot: "offhand"}}。
+#           path: ['rpg', 'slot']
+#           type: string
+#           value: 'offhand'
+#   '3':
+#     all:
+#       - lore: '职业: 法师'
+#       - nbt:
+#           # 显式指定 NBT scalar 类型，byte/short/int/long/float/double 互不混同。
+#           # YAML 整数不接受引号字符串、布尔或小数。小数必须有限，禁止 NaN/Infinity。
+#           path: ['rpg:level']
+#           type: int
+#           value: 10
+#   '4':
+#     nbt:
+#       # 可选 source: pdc；每段必须 namespace:key，支持嵌套 TAG_CONTAINER。
+#       source: pdc
+#       path: ['rpg:equipment-slot']
+#       type: string
+#       value: 'accessory'
+
+# nbt.type 仅支持：string / byte / short / int / long / float / double。
+# 不隐式转换类型，不将 NBT byte 当布尔，不自动解释 SNBT 后缀（如 '1b'）。
+# path 最多 8 个 compound 键；不支持数组下标、通配符或递归搜索。
+# 规则键长最多 128 字符，Lore/字符串值最多 1024 字符，文件最大 64 KiB。
+# 示例 raw custom_data：
+# /give @s minecraft:paper[minecraft:custom_data={"rpg:level":10}]
+# 对应 path: ['rpg:level'], type: int, value: 10。
