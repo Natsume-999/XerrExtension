@@ -5,8 +5,7 @@ import org.bukkit.configuration.file.YamlConfiguration
 import java.io.File
 
 /**
- * image.yml 定义：把 plugins/XerrExtension/assets/ 下的任意 PNG 部署为字体字形，
- * 并按 x / y 指示的位置、font 指定的字体显示。
+ * image.yml 定义：把 plugins/XerrExtension/assets/ 下的 PNG 部署为字体字形。
  *
  *   images:
  *     item_browser:
@@ -15,21 +14,18 @@ import java.io.File
  *       font: minecraft:gui
  *       file: assets/item_browser.png
  *
- * 位置与字体都是显式配置，不再从贴图文件名或目录推断。
+ * 字形按定义名的哈希稳定分配（U+E000..U+E5FF），因此新增或删除别的定义
+ * 不会让已有引用指向另一张贴图。
  */
 class ImageRegistry(private val dataFolder: File) {
 
     data class Entry(
         val id: String,
         val file: File,
-        /** x / y 相对 GUI 中心，单位 GUI 像素 */
         val x: Int,
         val y: Int,
-        /** 目标字体，如 minecraft:gui */
         val font: String,
-        /** 画布边长（含 2px 标记边），写进颜色 B 通道 */
         val size: Int,
-        /** 部署用的字形 */
         val glyph: String
     )
 
@@ -44,7 +40,8 @@ class ImageRegistry(private val dataFolder: File) {
             return this
         }
         val section = config.getConfigurationSection("images") ?: return this
-        var index = 0
+
+        val glyphOwner = HashMap<Int, String>()
         section.getKeys(false).sorted().forEach { id ->
             val node = section.getConfigurationSection(id) ?: return@forEach
             val declared = node.getString("file")?.trim().orEmpty()
@@ -52,7 +49,6 @@ class ImageRegistry(private val dataFolder: File) {
                 warning("image.yml 的 $id 没有填写 file")
                 return@forEach
             }
-            // 允许写 assets/x.png 或 x.png 两种形式
             val relative = declared.removePrefix("assets/").trimStart('/')
             val file = File(File(dataFolder, ASSETS), relative)
             if (!file.isFile) {
@@ -63,15 +59,20 @@ class ImageRegistry(private val dataFolder: File) {
                 warning("image.yml 的 $id 贴图无法解析 $declared")
                 return@forEach
             }
-            val font = node.getString("font")?.trim().orEmpty().ifBlank { "minecraft:${PackBuilder.FONT_ID}" }
+            val index = stableIndex(id, glyphOwner)
+            if (index < 0) {
+                warning("image.yml 的 $id 无法分配字形（冲突过多），已跳过")
+                return@forEach
+            }
+            glyphOwner[index] = id
             entries[id] = Entry(
                 id = id,
                 file = file,
                 x = node.getInt("x", 0),
                 y = node.getInt("y", 0),
-                font = font,
+                font = node.getString("font")?.trim().orEmpty().ifBlank { "minecraft:${PackBuilder.FONT_ID}" },
                 size = size,
-                glyph = glyphOf(index++)
+                glyph = glyphOf(index)
             )
         }
         return this
@@ -79,11 +80,24 @@ class ImageRegistry(private val dataFolder: File) {
 
     fun get(id: String): Entry? = entries[id]
 
-    private fun glyphOf(index: Int): String =
-        String(Character.toChars(0xE000 + index % 0x1900))
+    /** 同名始终得到同一序号；冲突时线性探测，避免两张图共用一个字形 */
+    private fun stableIndex(id: String, used: Map<Int, String>): Int {
+        var slot = Math.floorMod(id.hashCode(), CAPACITY)
+        repeat(CAPACITY) {
+            val owner = used[slot]
+            if (owner == null || owner == id) return slot
+            slot = (slot + 1) % CAPACITY
+        }
+        return -1
+    }
+
+    private fun glyphOf(index: Int): String = String(Character.toChars(0xE000 + index))
 
     private companion object {
         /** 贴图根目录，plugins/XerrExtension/assets */
         const val ASSETS = "assets"
+
+        /** 私用区 U+E000..U+E5FF，共 1536 个可用字形 */
+        const val CAPACITY = 0x600
     }
 }

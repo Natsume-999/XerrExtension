@@ -23,6 +23,12 @@ class ItemHoverText {
     fun reload(images: ImageRegistry, enabled: Boolean, warning: (String) -> Unit = {}) {
         this.enabled = enabled && images.entries.isNotEmpty()
         val snapshot = images.entries
+        // 越界只在重载时提示一次，避免每条消息重复打日志
+        snapshot.values.forEach { entry ->
+            ColorCodec.overflow(entry.x, entry.y)?.let {
+                warning("image.yml 的 ${entry.id} 坐标越界：$it")
+            }
+        }
         replacementConfig = if (!this.enabled) null else TextReplacementConfig.builder()
             .match(REFERENCE_PATTERN)
             .replacement { match, _ ->
@@ -30,13 +36,9 @@ class ItemHoverText {
                 if (entry == null) {
                     Component.text(match.group())
                 } else {
-                    val color = ColorCodec.encode(entry.x, entry.y, entry.size)
-                    ColorCodec.overflow(entry.x, entry.y, entry.size)?.let {
-                        warning("image.yml 的 ${entry.id} 坐标越界：$it")
-                    }
                     Component.text(entry.glyph)
                         .font(parseFont(entry.font, entry.id, warning))
-                        .color(TextColor.fromHexString(color) ?: TextColor.color(0xFFFFFF))
+                        .color(TextColor.fromHexString(ColorCodec.encode(entry.x, entry.y)) ?: TextColor.color(0xFFFFFF))
                         .decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false)
                 }
             }

@@ -104,8 +104,8 @@ class HotbarLayout private constructor(
                     config.getInt("minecraft-hotbar.anchor.x", -112).coerceIn(-4096, 4096),
                     config.getInt("minecraft-hotbar.anchor.y", -42).coerceIn(-4096, 4096)
                 ),
-                config.getBoolean("minecraft-hotbar.hide-xerr-frame", true),
-                config.getBoolean("minecraft-hotbar.hide-vanilla-status", true)
+                config.getBoolean("minecraft-hotbar.hide-xerr-frame", false),
+                config.getBoolean("minecraft-hotbar.hide-vanilla-status", false)
             )
         }
 

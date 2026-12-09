@@ -10,6 +10,7 @@ import com.beautiful.xerr.extension.hotbar.SlotAdmission
 import com.beautiful.xerr.extension.hotbar.SlotRules
 import com.beautiful.xerr.extension.hover.ImageRegistry
 import com.beautiful.xerr.extension.hover.ItemHoverText
+import com.beautiful.xerr.extension.hover.ItemHoverTextHook
 import com.beautiful.xerr.extension.pack.PackBuilder
 import org.bukkit.Bukkit
 import org.bukkit.plugin.java.JavaPlugin
@@ -75,6 +76,7 @@ class XerrExtensionRuntime(private val plugin: JavaPlugin) {
     }
 
     private val itemHoverText = ItemHoverText()
+    private val itemHoverTextHook = ItemHoverTextHook(itemHoverText)
 
     /** 构建串行化：CE 的异步线程和主线程都可能来要包 */
     private val buildLock = Any()
@@ -133,6 +135,7 @@ class XerrExtensionRuntime(private val plugin: JavaPlugin) {
         if (!File(dataFolder, "hotbar-rules.yml").isFile) saveResource("hotbar-rules.yml", false)
         reloadAll()
         hotbarRestrictions.enable()
+        itemHoverTextHook.enable(plugin)
         server.pluginManager.registerEvents(slotAdmission, plugin)
         val refreshExistingPack = previousPackExists && lastBuildChanged
 
@@ -162,6 +165,7 @@ class XerrExtensionRuntime(private val plugin: JavaPlugin) {
     fun disable() {
         registeredCommand?.unregister(server.commandMap)
         registeredCommand = null
+        itemHoverTextHook.disable()
         chemdah.disable()
         hotbarRestrictions.disable()
         stopWatchingXerr()
